@@ -1,5 +1,5 @@
 import type { ColorId } from '../colors';
-import { sum, usd } from '../format';
+import { sum, birr } from '../format';
 import { landmarks } from '../landmarks';
 import type { Entry, TowerStyle } from '../types';
 
@@ -25,7 +25,7 @@ export function SlicedTower({ style, color, entries, scale, onPress }: { style: 
             key={e.id}
             type="button"
             onClick={() => onPress(e)}
-            aria-label={`${e.name}, +${usd(e.amount)}, ${e.date}`}
+            aria-label={`${e.name}, +${birr(e.amount)}, ${e.date}`}
             className="tower-slice group absolute inset-x-0 focus-visible:outline-none motion-safe:animate-assemble"
             style={{ top: `${top * 100}%`, height: `${share * 100}%`, animationDelay: `${(newestFirst.length - 1 - i) * 45}ms` }}
           >
@@ -33,7 +33,7 @@ export function SlicedTower({ style, color, entries, scale, onPress }: { style: 
               <img src={src} alt="" draggable={false} className="absolute left-0 w-full max-w-none" style={{ height: `${100 / share}%`, top: `${(-top / share) * 100}%`, filter: `url(#tint-${color})` }} />
             </span>
             <span className="tower-slice-label absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-sm bg-black/75 px-1 font-label text-[11px] leading-[14px] font-semibold text-white tabular-nums whitespace-nowrap group-hover:bg-white group-hover:text-black group-focus-visible:bg-white group-focus-visible:text-black">
-              +{usd(e.amount)}
+              +{birr(e.amount)}
             </span>
           </button>
         );

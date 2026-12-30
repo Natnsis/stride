@@ -10,7 +10,7 @@ import PageTitle from '../components/PageTitle';
 import SideSwitch from '../components/SideSwitch';
 import Switch from '../components/Switch';
 import { RaceScene, RaceTowers } from '../components/RaceScene';
-import { approvedOnly, sum, towerTotal, usd } from '../format';
+import { approvedOnly, sum, towerTotal, birr } from '../format';
 import { colors } from '../colors';
 import { landmarks } from '../landmarks';
 import { periods, rangeLabel, windowOf, within, type Period } from '../period';
@@ -48,7 +48,7 @@ export default function Board() {
 
   return (
     <>
-      <PageTitle title={view === 'group' ? group!.name : 'Solo mode'} badge={`${view === 'group' ? 'Group' : 'Your'} total: ${usd(total)}`}>
+      <PageTitle title={view === 'group' ? group!.name : 'Solo mode'} badge={`${view === 'group' ? 'Group' : 'Your'} total: ${birr(total)}`}>
         Each cut is one income entry. Press a piece to see its details.
       </PageTitle>
 
@@ -105,10 +105,10 @@ export default function Board() {
             </p>
           </div>
           <div className="sm:text-right">
-            <p className="font-display text-headline-md">{usd(total)}</p>
+            <p className="font-display text-headline-md">{birr(total)}</p>
             {previous > 0 && (
               <p className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                {difference < 0 ? '-' : '+'}{usd(Math.abs(difference))} vs previous {period.id}
+                {difference < 0 ? '-' : '+'}{birr(Math.abs(difference))} vs previous {period.id}
               </p>
             )}
           </div>
@@ -126,7 +126,7 @@ export default function Board() {
       {open && (
         <Modal title={open.name} onClose={() => setSelected(null)}>
           <p className="font-body text-body-sm text-on-surface-variant">
-            {colors[open.color].name} {landmarks[open.tower].name} · {usd(open.total)} approved this {period.id}
+            {colors[open.color].name} {landmarks[open.tower].name} · {birr(open.total)} approved this {period.id}
           </p>
           <EntryList entries={open.entries} currentId={selected?.entryId} />
         </Modal>

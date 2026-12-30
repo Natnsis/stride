@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { usd } from '../format';
+import { birr } from '../format';
 import { fileSize, proofOf } from '../proofs';
 import type { Entry } from '../types';
 import Icon from './Icon';
@@ -27,7 +27,7 @@ function Row({ entry: e, isCurrent }: { entry: Entry; isCurrent: boolean }) {
           </p>
         </div>
         <div className="shrink-0 flex flex-col items-end gap-gutter-xs">
-          <span className="font-mono text-mono-md tabular-nums">+{usd(e.amount)}</span>
+          <span className="font-mono text-mono-md tabular-nums">+{birr(e.amount)}</span>
           {proof && (
             <ProofAction proof={proof} name={name} label={name} onView={view} className="btn-secondary">
               <Icon name={proof.isImage ? 'eye' : 'download'} className="text-body-md" />

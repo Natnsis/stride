@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import skyline from '../assets/skyline.webp';
 import { colors, type ColorId } from '../colors';
-import { usd } from '../format';
+import { birr } from '../format';
 import { landmarks } from '../landmarks';
 import { useSession } from '../store';
 import type { Entry, TowerStyle } from '../types';
@@ -68,16 +68,16 @@ export function RaceTowers({ racers, fullHeight, onPress, className = '' }: { ra
                   style={{ background: `linear-gradient(to top, ${glow}99, ${glow}55 45%, ${glow}18)` }}
                 />
               )}
-              {!r.entries && r.total > 0 && <WholeTower style={r.tower} color={r.color} scale={columns[i].scale} label={`${r.name}, ${usd(r.total)}`} onPress={() => onPress(r)} />}
+              {!r.entries && r.total > 0 && <WholeTower style={r.tower} color={r.color} scale={columns[i].scale} label={`${r.name}, ${birr(r.total)}`} onPress={() => onPress(r)} />}
               {r.entries && r.entries.length > 0 && <SlicedTower style={r.tower} color={r.color} entries={r.entries} scale={columns[i].scale} onPress={(e) => onPress(r, e)} />}
               <div className="relative w-full border-t-2 pt-gutter-sm flex flex-col items-center gap-gutter-xs" style={{ borderColor: isPlain ? '#FFFFFF66' : glow }}>
                 {r.avatar !== undefined && <Avatar dark person={{ ...r, avatar: r.avatar }} />}
                 <span className="font-label text-label-md">
                   {first}<span className="hidden sm:inline"> {rest.join(' ')}</span>
                 </span>
-                <span className="font-display text-title-lg sm:text-headline-lg" style={{ color: glow }}>{usd(r.total)}</span>
+                <span className="font-display text-[1.0625rem] leading-6 sm:text-headline-lg" style={{ color: glow }}>{birr(r.total)}</span>
                 <span className="font-mono text-mono-sm text-white/80 tabular-nums">
-                  {!r.entries ? 'Last 90 days' : r.entries[0] ? <>+{usd(r.entries[0].amount)}<span className="sr-only sm:not-sr-only"> latest</span></> : 'No entries'}
+                  {!r.entries ? 'Last 90 days' : r.entries[0] ? <>+{birr(r.entries[0].amount)}<span className="sr-only sm:not-sr-only"> latest</span></> : 'No entries'}
                 </span>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import type { ColorId } from '../colors';
-import { usd } from '../format';
+import { birr } from '../format';
 import type { Entry } from '../types';
 import Avatar from './Avatar';
 import Pager, { usePages } from './Pager';
@@ -25,7 +25,7 @@ export default function IncomeList({ rows }: { rows: IncomeRow[] }) {
               <p className="font-body text-body-sm text-on-surface-variant">{entry.reason}</p>
             </div>
             <div className="text-right shrink-0">
-              <p className="font-mono text-mono-md tabular-nums">+{usd(entry.amount)}</p>
+              <p className="font-mono text-mono-md tabular-nums">+{birr(entry.amount)}</p>
               <p className="font-mono text-mono-sm text-on-surface-variant tabular-nums">{entry.date}</p>
             </div>
           </li>

@@ -4,7 +4,7 @@ import Icon from '../components/Icon';
 import Pager, { usePages } from '../components/Pager';
 import PageTitle from '../components/PageTitle';
 import ProofChip from '../components/ProofChip';
-import { sum, usd } from '../format';
+import { sum, birr } from '../format';
 import { useStore } from '../store';
 import { useMediaQuery } from '../useMediaQuery';
 import type { Entry, Visibility } from '../types';
@@ -22,7 +22,7 @@ export default function Activity() {
   const { shown, ...pager } = usePages(entries.filter((e) => filter === 'all' || e.visibility === filter));
 
   function remove(entry: Entry) {
-    if (window.confirm(`Delete "${entry.name}" (${usd(entry.amount)})? This cannot be undone.`)) void deleteEntry(entry.id);
+    if (window.confirm(`Delete "${entry.name}" (${birr(entry.amount)})? This cannot be undone.`)) void deleteEntry(entry.id);
   }
 
   function visibilityButton(e: Entry) {
@@ -57,7 +57,7 @@ export default function Activity() {
 
   return (
     <>
-      <PageTitle title="Activity Audit" badge={`Total saved: ${usd(sum(entries.map((e) => e.amount)))}`}>
+      <PageTitle title="Activity Audit" badge={`Total saved: ${birr(sum(entries.map((e) => e.amount)))}`}>
         Approved entries appear when competitors press your tower on the Board.
       </PageTitle>
 
@@ -104,7 +104,7 @@ export default function Activity() {
                     <td className={cell}>
                       {visibilityButton(e)}
                     </td>
-                    <td className={`${cell} text-right font-mono text-mono-md text-success tabular-nums`}>+{usd(e.amount)}</td>
+                    <td className={`${cell} text-right font-mono text-mono-md text-success tabular-nums`}>+{birr(e.amount)}</td>
                     <td className={`${cell} text-right whitespace-nowrap`}>
                       {actions(e)}
                     </td>
@@ -129,7 +129,7 @@ export default function Activity() {
                   <p className="font-body text-body-sm text-on-surface-variant">{e.reason}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-mono text-mono-md tabular-nums">+{usd(e.amount)}</p>
+                  <p className="font-mono text-mono-md tabular-nums">+{birr(e.amount)}</p>
                   <p className="font-mono text-mono-sm text-on-surface-variant tabular-nums">{e.date}</p>
                 </div>
               </div>

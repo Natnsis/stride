@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { colors } from '../colors';
 import { MAX_PARTICIPANTS } from '../types';
-import { sum, usd } from '../format';
+import { birr, shortBirr, sum } from '../format';
 import { landmarks } from '../landmarks';
 import { useStore } from '../store';
 import Modal from './Modal';
 import { RaceScene, RaceTowers } from './RaceScene';
 import Tower from './Tower';
-
-const k = (n: number, digits = 0) => `$${(n / 1000).toFixed(digits)}k`;
 
 export default function PublicRaces() {
   const { me, publicGroups, group: myGroup, friends, isFriendRequested, requestJoin, cancelJoin, requestFriend, cancelFriend } = useStore();
@@ -62,10 +60,10 @@ export default function PublicRaces() {
               <div>
                 <h3 className="font-label text-label-lg">{g.name}{g.isMine && <span className="font-body text-body-sm text-on-surface-variant"> (your group)</span>}</h3>
                 <p className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                  {g.racers.length} / {MAX_PARTICIPANTS} · Avg {k(g.total / g.racers.length, 1)}
+                  {g.racers.length} / {MAX_PARTICIPANTS} · Avg {shortBirr(g.total / g.racers.length)}
                 </p>
               </div>
-              <span className="font-mono text-mono-md tabular-nums">{usd(g.total)}</span>
+              <span className="font-mono text-mono-md tabular-nums">{birr(g.total)}</span>
             </div>
             <div className="flex">
               {g.racers.map((r) => (
@@ -73,12 +71,12 @@ export default function PublicRaces() {
                   key={r.id}
                   type="button"
                   onClick={() => setSelected({ groupId: g.id, memberId: r.id })}
-                  aria-label={`${r.name}, ${landmarks[r.tower].name}, ${usd(r.total)}`}
+                  aria-label={`${r.name}, ${landmarks[r.tower].name}, ${birr(r.total)}`}
                   className="flex-1 min-w-0 h-36 flex flex-col items-center justify-end rounded pb-gutter-xs hover:bg-surface-container-low transition-colors duration-state-change"
                 >
                   <Tower style={r.tower} color={r.color} height={(84 * r.total) / tallest} />
                   <span className="mt-gutter-xs font-label text-label-md" style={{ color: colors[r.color].solid }}>{r.name.split(' ')[0]}</span>
-                  <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">{k(r.total)}</span>
+                  <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">{shortBirr(r.total)}</span>
                 </button>
               ))}
             </div>
@@ -108,7 +106,7 @@ export default function PublicRaces() {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <p className="font-body text-body-sm text-on-surface-variant" aria-live="polite">
-            {colors[member.color].name} {landmarks[member.tower].name} · {usd(member.total)} in the last 90 days
+            {colors[member.color].name} {landmarks[member.tower].name} · {birr(member.total)} in the last 90 days
             </p>
             {friendControl(member.id)}
           </div>

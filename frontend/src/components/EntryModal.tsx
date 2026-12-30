@@ -85,7 +85,7 @@ export default function EntryModal({ entry, onClose }: { entry?: Entry; onClose:
         </label>
         <div className="grid grid-cols-2 gap-gutter-md">
           <label className="flex flex-col gap-gutter-xs">
-            <span className={label}>Amount (USD)</span>
+            <span className={label}>Amount (birr)</span>
             <input className="field font-mono tabular-nums" type="number" inputMode="decimal" min="1" step="1" required value={amount} onChange={(e) => setAmount(e.target.value)} />
           </label>
           <label className="flex flex-col gap-gutter-xs">
