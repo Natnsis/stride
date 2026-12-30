@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-heading;
+  }
+  .on-dark :is(h1, h2, h3) {
+    @apply text-white;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface-container-lowest/95 border border-outline-variant rounded-md;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary border border-primary border-b-2 font-label text-label-md hover:bg-primary-container hover:text-on-primary-container cursor-pointer transition-colors duration-state-change;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest font-label text-label-md text-on-surface-variant hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change;
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center shrink-0 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors duration-state-change;
+  }
+  .field {
+    @apply w-full rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary;
+  }
+  .chip {
+    @apply inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums;
+  }
+}
+
+/* Thin slices have no room for a label, so it hides itself. */
+.tower-slice {
+  container-type: size;
+}
+@container (max-height: 13px) {
+  .tower-slice-label {
+    display: none;
+  }
+}
+
+button,
+a,
+label,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fingers need bigger targets than a mouse does. */
+@media (pointer: coarse) {
+  .btn-primary,
+  .btn-secondary,
+  .tap {
+    min-height: 44px;
+  }
+  .btn-icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* iPhones zoom the page when a field has smaller text than this. */
+  :is(.field, select) {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  /* Keeps the page still behind an open window. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitation &amp; Sign-In — Trio Ledger 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="944ae91a01e6b43f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B686D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#61A6AB',
+        'on-primary-container': '#00393D',
+        'primary-tint': '#E4F2F3',
+        'on-primary-tint': '#00393D',
+        'secondary': '#605951',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FBEEC2',
+        'on-secondary-container': '#4C463E',
+        'tertiary': '#456559',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#ACCEC0',
+        'on-tertiary-container': '#17362C',
+        'success': '#2E6F56',
+        'on-success': '#FFFFFF',
+        'success-container': '#ACCEC0',
+        'on-success-container': '#17362C',
+        'warning': '#9A6B2F',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBEEC2',
+        'on-warning-container': '#4C463E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'background': '#FAF6EC',
+        'on-background': '#2B2620',
+        'surface': '#FAF6EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBF5E6',
+        'surface-container': '#F5ECD7',
+        'surface-container-high': '#EFE2C6',
+        'on-surface': '#2B2620',
+        'on-surface-variant': '#605951',
+        'outline': '#82765E',
+        'outline-variant': '#C1B398',
+        'inverse-surface': '#382F1C',
+        'inverse-on-surface': '#FFEFD2',
+        'participant-cobalt': '#1B686D',
+        'participant-ochre': '#9A6B2F',
+        'participant-teal': '#456559',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen relative">
+  <!-- Subtle Atmospheric Ink-Wash Backdrop -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none opacity-25 bg-cover bg-bottom" style="background-image: url(&#39;images/904eb2c814.jpg&#39;);" data-stitch-original-style="243cf843b561232f===../../images/skyline_vibe_bg.jpg"></div>
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none bg-gradient-to-b from-surface/90 via-surface/80 to-surface/95"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col justify-between p-gutter-lg max-w-4xl mx-auto">
+
+    <!-- Auth Top Bar -->
+    <header class="bg-surface-container-lowest/95 rounded-md px-gutter-md h-14 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm">
+          <span data-design-text-token="mono-sm">27</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Trio Ledger</span>
+          <span class="font-body text-body-sm text-on-surface-variant ml-2" data-design-text-token="body-sm">Private 2027 Accountability</span>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant">
+        <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">lock</span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Invite-only · Max 3 participants</span>
+      </div>
+    </header>
+
+    <!-- Main Centered Single Google Auth -->
+    <main class="my-auto py-gutter-xl flex flex-col items-center justify-center w-full">
+      <section class="w-full max-w-md bg-surface-container-lowest/95 border border-outline-variant rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <div class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-md">
+          <span data-design-text-token="mono-md"> </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Sign in to Trio Ledger</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Track your 2027 income towers side-by-side with your group.</p>
+        </div>
+
+        <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../leaderboard/Leaderboard.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant border-b-2 font-label text-label-lg hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.98-2.19-6.96-5.13H1.03v3.14C3.04 21.15 7.21 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.04 14.02c-.25-.73-.39-1.51-.39-2.32s.14-1.59.39-2.32V6.24H1.03C.37 7.56 0 9.04 0 11.7s.37 4.14 1.03 5.46l4.01-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.04 2.85 1.03 6.86l4.01 3.14c.98-2.94 3.72-5.25 6.96-5.25Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </a>
+
+        <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">One group at a time · Max 3 participants</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Trio Ledger · Private Web Application</span>
+      <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v0.2 · Target Period 2027</span>
+    </footer>
+  </div>
+
+
+</body></html>

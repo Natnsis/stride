@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity Audit — Stride 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="944ae91a01e6b43f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B686D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#61A6AB',
+        'on-primary-container': '#00393D',
+        'primary-tint': '#E4F2F3',
+        'on-primary-tint': '#00393D',
+        'secondary': '#605951',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FBEEC2',
+        'on-secondary-container': '#4C463E',
+        'tertiary': '#456559',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#ACCEC0',
+        'on-tertiary-container': '#17362C',
+        'success': '#2E6F56',
+        'on-success': '#FFFFFF',
+        'success-container': '#ACCEC0',
+        'on-success-container': '#17362C',
+        'warning': '#9A6B2F',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBEEC2',
+        'on-warning-container': '#4C463E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'background': '#FAF6EC',
+        'on-background': '#2B2620',
+        'surface': '#FAF6EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBF5E6',
+        'surface-container': '#F5ECD7',
+        'surface-container-high': '#EFE2C6',
+        'on-surface': '#2B2620',
+        'on-surface-variant': '#605951',
+        'outline': '#82765E',
+        'outline-variant': '#C1B398',
+        'inverse-surface': '#382F1C',
+        'inverse-on-surface': '#FFEFD2',
+        'participant-cobalt': '#1B686D',
+        'participant-ochre': '#9A6B2F',
+        'participant-teal': '#456559',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen relative">
+  <!-- Subtle Atmospheric Ink-Wash Backdrop -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none opacity-25 bg-cover bg-bottom" style="background-image: url(&#39;images/904eb2c814.jpg&#39;);" data-stitch-original-style="243cf843b561232f===../../images/skyline_vibe_bg.jpg"></div>
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none bg-gradient-to-b from-surface/90 via-surface/80 to-surface/95"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col items-center">
+
+    <!-- Centered Editorial Top Navigation -->
+    <header class="w-full pt-gutter-md px-gutter-lg sticky top-0 z-20">
+      <div class="max-w-4xl w-full mx-auto bg-surface-container-lowest/95 rounded-md px-gutter-md h-14 flex items-center justify-between gap-gutter-md">
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">27</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Stride</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-xs">
+          <a href="../leaderboard/Leaderboard.html" class="px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Board</span>
+          </a>
+          <a href="../activity-history/ActivityHistory.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded bg-primary-tint text-on-primary-tint font-label text-label-md">
+            <span data-design-text-token="label-md">Activity</span>
+          </a>
+          <a href="../group-settings/GroupAndProfileSettings.html" class="px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Group</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../leaderboard/Leaderboard.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary border border-primary border-b-2 font-label text-label-md hover:bg-primary-container cursor-pointer transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add income</span>
+          </a>
+          <a href="../group-settings/GroupAndProfileSettings.html" title="Maya Lin" class="flex items-center">
+            <img src="images/c482ab3bab.jpg" alt="Maya Lin" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="dad456534168d693===../../images/avatar_maya.jpg">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-lg px-gutter-lg max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Centered Page Title -->
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Activity Audit</h1>
+          <span id="total-saved-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Total saved: $35,000</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Approved entries appear when competitors press your tower on the Board.</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <section class="bg-surface-container-lowest/95 border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <select id="visibility-filter" onchange="filterAuditRows()" aria-label="Filter by tower visibility" class="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-md text-on-surface">
+            <option value="all">All entries (4)</option>
+            <option value="approved">Approved for tower</option>
+            <option value="private">Private only</option>
+          </select>
+        </div>
+        <span id="approved-summary" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 approved · 1 private</span>
+      </section>
+
+      <!-- Income & Savings Audit Table -->
+      <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-surface-container-lowest/95 border border-outline-variant rounded-md">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-sm py-gutter-sm w-10"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">#</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Date</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Name</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Reason</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Proof</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Visibility</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Amount</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Action</span></th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody" class="divide-y divide-outline-variant">
+            <tr data-visibility="approved" data-amount="20000" class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm" data-col="index">1</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2027-03-22</td>
+              <td class="px-gutter-sm py-gutter-sm font-label text-label-md text-on-surface" data-design-text-token="label-md" data-col="name">Design Retainer</td>
+              <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm" data-col="reason">Q1 milestone payout saved</td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">image</span>retainer_q1.jpg
+                </span>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <button type="button" onclick="toggleApproval(this)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">visibility</span>
+                  <span data-design-text-token="label-sm">Approved</span>
+                </button>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm text-right font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md" data-col="amount">+$20,000</td>
+              <td class="px-gutter-sm py-gutter-sm text-right">
+                <div class="inline-flex items-center justify-end gap-gutter-xs">
+                  <button type="button" onclick="openEditModal(this)" aria-label="Edit entry" title="Edit entry" class="inline-flex items-center justify-center w-7 h-7 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" onclick="deleteAuditRow(this)" aria-label="Delete entry" title="Delete entry" class="inline-flex items-center justify-center w-7 h-7 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-error cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-visibility="approved" data-amount="10000" class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm" data-col="index">2</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2027-03-14</td>
+              <td class="px-gutter-sm py-gutter-sm font-label text-label-md text-on-surface" data-design-text-token="label-md" data-col="name">Advisory Sprint</td>
+              <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm" data-col="reason">Architecture review fee</td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">image</span>wire_receipt.png
+                </span>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <button type="button" onclick="toggleApproval(this)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">visibility</span>
+                  <span data-design-text-token="label-sm">Approved</span>
+                </button>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm text-right font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md" data-col="amount">+$10,000</td>
+              <td class="px-gutter-sm py-gutter-sm text-right">
+                <div class="inline-flex items-center justify-end gap-gutter-xs">
+                  <button type="button" onclick="openEditModal(this)" aria-label="Edit entry" title="Edit entry" class="inline-flex items-center justify-center w-7 h-7 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" onclick="deleteAuditRow(this)" aria-label="Delete entry" title="Delete entry" class="inline-flex items-center justify-center w-7 h-7 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-error cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-visibility="private" data-amount="3000" class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm" data-col="index">3</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2027-03-08</td>
+              <td class="px-gutter-sm py-gutter-sm font-label text-label-md text-on-surface" data-design-text-token="label-md" data-col="name">Tax Refund</td>
+              <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm" data-col="reason">Annual refund swept to reserve</td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">hide_image</span>No proof
+                </span>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <button type="button" onclick="toggleApproval(this)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">visibility_off</span>
+                  <span data-design-text-token="label-sm">Private</span>
+                </button>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm text-right font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md" data-col="amount">+$3,000</td>
+              <td class="px-gutter-sm py-gutter-sm text-right">
+                <div class="inline-flex items-center justify-end gap-gutter-xs">
+                  <button type="button" onclick="openEditModal(this)" aria-label="Edit entry" title="Edit entry" class="inline-flex items-center justify-center w-7 h-7 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" onclick="deleteAuditRow(this)" aria-label="Delete entry" title="Delete entry" class="inline-flex items-center justify-center w-7 h-7 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-error cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-visibility="approved" data-amount="2000" class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm" data-col="index">4</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2027-02-27</td>
+              <td class="px-gutter-sm py-gutter-sm font-label text-label-md text-on-surface" data-design-text-token="label-md" data-col="name">Workshop Fee</td>
+              <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm" data-col="reason">Weekend systems session</td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">image</span>invoice_feb27.jpg
+                </span>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <button type="button" onclick="toggleApproval(this)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">visibility</span>
+                  <span data-design-text-token="label-sm">Approved</span>
+                </button>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm text-right font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md" data-col="amount">+$2,000</td>
+              <td class="px-gutter-sm py-gutter-sm text-right">
+                <div class="inline-flex items-center justify-end gap-gutter-xs">
+                  <button type="button" onclick="openEditModal(this)" aria-label="Edit entry" title="Edit entry" class="inline-flex items-center justify-center w-7 h-7 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" onclick="deleteAuditRow(this)" aria-label="Delete entry" title="Delete entry" class="inline-flex items-center justify-center w-7 h-7 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-error cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Entry Modal -->
+  <div id="modal-edit-entry" hidden class="fixed inset-0 z-50 bg-inverse-surface/60 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="edit-entry-title" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg max-w-md w-full flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+        <h2 id="edit-entry-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Edit Entry</h2>
+        <button type="button" aria-label="Close modal" onclick="closeEditModal()" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form onsubmit="saveEditModal(event)" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="edit-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Name</label>
+          <input id="edit-name" type="text" required class="w-full rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:outline-none focus:border-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="edit-reason" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reason</label>
+          <input id="edit-reason" type="text" required class="w-full rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:outline-none focus:border-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="edit-amount" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Amount (USD)</label>
+          <input id="edit-amount" type="number" min="1" step="1" required class="w-full rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums focus:outline-none focus:border-primary">
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button type="button" onclick="closeEditModal()" class="px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest font-label text-label-md text-on-surface-variant hover:bg-surface-container-low cursor-pointer">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary border border-primary font-label text-label-md hover:bg-primary-container cursor-pointer">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    var activeEditRow = null;
+
+    function toggleApproval(btn) {
+      var row = btn.closest('tr');
+      var isApproved = row.getAttribute('data-visibility') === 'approved';
+      if (isApproved) {
+        row.setAttribute('data-visibility', 'private');
+        btn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm cursor-pointer';
+        btn.innerHTML = '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">visibility_off</span><span data-design-text-token="label-sm">Private</span>';
+      } else {
+        row.setAttribute('data-visibility', 'approved');
+        btn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm cursor-pointer';
+        btn.innerHTML = '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">visibility</span><span data-design-text-token="label-sm">Approved</span>';
+      }
+      updateSummary();
+      filterAuditRows();
+    }
+
+    function openEditModal(btn) {
+      activeEditRow = btn.closest('tr');
+      document.getElementById('edit-name').value = activeEditRow.querySelector('[data-col="name"]').textContent.trim();
+      document.getElementById('edit-reason').value = activeEditRow.querySelector('[data-col="reason"]').textContent.trim();
+      document.getElementById('edit-amount').value = activeEditRow.getAttribute('data-amount') || '0';
+      document.getElementById('modal-edit-entry').hidden = false;
+    }
+
+    function closeEditModal() {
+      document.getElementById('modal-edit-entry').hidden = true;
+      activeEditRow = null;
+    }
+
+    function saveEditModal(e) {
+      e.preventDefault();
+      if (!activeEditRow) return;
+      var name = document.getElementById('edit-name').value.trim();
+      var reason = document.getElementById('edit-reason').value.trim();
+      var amount = Math.max(1, parseInt(document.getElementById('edit-amount').value, 10) || 0);
+      activeEditRow.querySelector('[data-col="name"]').textContent = name;
+      activeEditRow.querySelector('[data-col="reason"]').textContent = reason;
+      activeEditRow.setAttribute('data-amount', String(amount));
+      activeEditRow.querySelector('[data-col="amount"]').textContent = '+$' + amount.toLocaleString('en-US');
+      updateSummary();
+      closeEditModal();
+    }
+
+    function deleteAuditRow(btn) {
+      var row = btn.closest('tr');
+      if (row) {
+        row.remove();
+        updateSummary();
+      }
+    }
+
+    function updateSummary() {
+      var rows = document.querySelectorAll('#audit-tbody tr');
+      var approved = 0;
+      var priv = 0;
+      var total = 0;
+      rows.forEach(function (r, idx) {
+        var indexCell = r.querySelector('[data-col="index"]');
+        if (indexCell) indexCell.textContent = String(idx + 1);
+        if (r.getAttribute('data-visibility') === 'approved') approved++;
+        else priv++;
+        total += parseInt(r.getAttribute('data-amount') || '0', 10);
+      });
+      document.getElementById('approved-summary').textContent = approved + ' approved · ' + priv + ' private';
+      var totalBadge = document.getElementById('total-saved-badge');
+      if (totalBadge) totalBadge.textContent = 'Total saved: $' + total.toLocaleString('en-US');
+      var allOption = document.querySelector('#visibility-filter option[value="all"]');
+      if (allOption) allOption.textContent = 'All entries (' + rows.length + ')';
+    }
+
+    function filterAuditRows() {
+      var filter = document.getElementById('visibility-filter').value;
+      var rows = document.querySelectorAll('#audit-tbody tr');
+      rows.forEach(function (r) {
+        var v = r.getAttribute('data-visibility');
+        r.hidden = (filter !== 'all' && v !== filter);
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group &amp; Profile — Stride 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="944ae91a01e6b43f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B686D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#61A6AB',
+        'on-primary-container': '#00393D',
+        'primary-tint': '#E4F2F3',
+        'on-primary-tint': '#00393D',
+        'secondary': '#605951',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FBEEC2',
+        'on-secondary-container': '#4C463E',
+        'tertiary': '#456559',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#ACCEC0',
+        'on-tertiary-container': '#17362C',
+        'success': '#2E6F56',
+        'on-success': '#FFFFFF',
+        'success-container': '#ACCEC0',
+        'on-success-container': '#17362C',
+        'warning': '#9A6B2F',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FBEEC2',
+        'on-warning-container': '#4C463E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'background': '#FAF6EC',
+        'on-background': '#2B2620',
+        'surface': '#FAF6EC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBF5E6',
+        'surface-container': '#F5ECD7',
+        'surface-container-high': '#EFE2C6',
+        'on-surface': '#2B2620',
+        'on-surface-variant': '#605951',
+        'outline': '#82765E',
+        'outline-variant': '#C1B398',
+        'inverse-surface': '#382F1C',
+        'inverse-on-surface': '#FFEFD2',
+        'participant-cobalt': '#1B686D',
+        'participant-ochre': '#9A6B2F',
+        'participant-teal': '#456559',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen relative">
+  <!-- Subtle Atmospheric Ink-Wash Backdrop -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none opacity-25 bg-cover bg-bottom" style="background-image: url(&#39;images/904eb2c814.jpg&#39;);" data-stitch-original-style="243cf843b561232f===../../images/skyline_vibe_bg.jpg"></div>
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none bg-gradient-to-b from-surface/90 via-surface/80 to-surface/95"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col items-center">
+
+    <!-- Centered Editorial Top Navigation -->
+    <header class="w-full pt-gutter-md px-gutter-lg sticky top-0 z-20">
+      <div class="max-w-4xl w-full mx-auto bg-surface-container-lowest/95 rounded-md px-gutter-md h-14 flex items-center justify-between gap-gutter-md">
+        <a href="../leaderboard/Leaderboard.html" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">27</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Stride</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-xs">
+          <a href="../leaderboard/Leaderboard.html" class="px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Board</span>
+          </a>
+          <a href="../activity-history/ActivityHistory.html" class="px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Activity</span>
+          </a>
+          <a href="../group-settings/GroupAndProfileSettings.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded bg-primary-tint text-on-primary-tint font-label text-label-md">
+            <span data-design-text-token="label-md">Group</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../leaderboard/Leaderboard.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary border border-primary border-b-2 font-label text-label-md hover:bg-primary-container cursor-pointer transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add income</span>
+          </a>
+          <a href="../group-settings/GroupAndProfileSettings.html" title="Maya Lin" class="flex items-center">
+            <img src="images/c482ab3bab.jpg" alt="Maya Lin" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="dad456534168d693===../../images/avatar_maya.jpg">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-lg px-gutter-lg max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Centered Page Title -->
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Group &amp; Profile</h1>
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-[10px] leading-[14px] text-on-surface-variant tabular-nums">1 Group Max</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Manage your Google account, public race visibility, or switch to another group.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left: Participant Profile & Google Account (5 cols) -->
+        <section class="lg:col-span-5 bg-surface-container-lowest/95 border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Participant Profile</h2>
+              <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ID: usr_01J9M4A1MAY</p>
+            </div>
+            <img src="images/c482ab3bab.jpg" alt="Maya Lin" class="w-11 h-11 rounded-full object-cover border border-outline-variant" data-stitch-original-src="dad456534168d693===../../images/avatar_maya.jpg">
+          </header>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="saveProfile(event)">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Display name</span>
+              <input id="profile-name-input" type="text" value="Maya Lin" class="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:outline-none focus:border-primary">
+            </label>
+
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant/60">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tower accent</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-full bg-participant-cobalt"></span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Cobalt (#1E40AF)</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+              <div class="min-w-0">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Google Account</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">maya.lin@gmail.com</p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Connected</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span id="profile-feedback" class="font-body text-body-sm text-success" hidden>Profile saved.</span>
+              <button type="submit" class="ml-auto px-gutter-md py-gutter-xs rounded bg-primary text-on-primary border border-primary border-b-2 font-label text-label-md hover:bg-primary-container cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Save profile</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Current Group, Public Race Toggle, Leave & Switch (7 cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+
+          <!-- Current Group & Public Race Visibility -->
+          <article class="bg-surface-container-lowest/95 border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+              <div>
+                <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Trio Ledger 2027</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Up to 3 participants · 1 group at a time</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">3 / 3 full</span>
+            </header>
+
+            <!-- Public Race Visibility Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md py-gutter-xs">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Public race visibility</p>
+                <p id="race-visibility-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Public — other groups can see your tower race</p>
+              </div>
+              <button type="button" id="race-visibility-btn" onclick="toggleRaceVisibility()" class="px-gutter-md py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Public race: ON</span>
+              </button>
+            </div>
+
+            <div class="divide-y divide-outline-variant border-t border-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="images/c482ab3bab.jpg" alt="Maya Lin" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="dad456534168d693===../../images/avatar_maya.jpg">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Maya Lin <span class="font-mono text-mono-sm text-primary">(You)</span></p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Group Owner · Joined 2027-01-01</p>
+                  </div>
+                </div>
+                <span class="w-2.5 h-2.5 rounded-full bg-participant-cobalt"></span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="images/7a221956a0.jpg" alt="David Okafor" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="d52772e6bae788d3===../../images/avatar_david.jpg">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">David Okafor</p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Participant · Joined 2027-01-02</p>
+                  </div>
+                </div>
+                <span class="w-2.5 h-2.5 rounded-full bg-participant-ochre"></span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="images/9851239d12.jpg" alt="Elena Rostova" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="1c4c294abde2cd85===../../images/avatar_elena.jpg">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Elena Rostova</p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Participant · Joined 2027-01-03</p>
+                  </div>
+                </div>
+                <span class="w-2.5 h-2.5 rounded-full bg-participant-teal"></span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span id="leave-status" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Invite code: <span class="font-mono text-on-surface">TRIO-2027-ELN9</span></span>
+                <button type="button" onclick="copyInviteCode(this)" aria-label="Copy invite code" title="Copy invite code" class="inline-flex items-center justify-center w-6 h-6 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                </button>
+              </div>
+              <button type="button" onclick="confirmLeaveGroup()" class="px-gutter-md py-gutter-xs rounded bg-surface-container-lowest text-error border border-outline-variant font-label text-label-md hover:bg-error-container cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Leave group</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Join Another Group (1 Group at a Time) -->
+          <article class="bg-surface-container-lowest/95 border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Join Another Group</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Joining a new group automatically leaves Trio Ledger 2027.</p>
+            </header>
+
+            <form class="flex flex-wrap items-end gap-gutter-sm" onsubmit="switchGroup(event)">
+              <label class="flex-1 min-w-[200px] flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Group invite code</span>
+                <input id="switch-invite-code" type="text" placeholder="e.g. RACE-2027-BLD2" class="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary">
+              </label>
+              <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary border-b-2 font-label text-label-md hover:bg-primary-container cursor-pointer transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Leave &amp; join group</span>
+              </button>
+            </form>
+            <p id="switch-feedback" hidden class="font-body text-body-sm text-success" data-design-text-token="body-sm"></p>
+          </article>
+
+        </section>
+      </div>
+
+      <!-- Public Group Races -->
+      <section class="relative overflow-hidden bg-surface-container-lowest/95 border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div aria-hidden="true" class="absolute inset-0 bg-cover bg-bottom opacity-20 pointer-events-none" style="background-image: url(&#39;images/904eb2c814.jpg&#39;);" data-stitch-original-style="243cf843b561232f===../../images/skyline_vibe_bg.jpg"></div>
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/90 via-surface-container-lowest/70 to-surface-container-lowest/85 pointer-events-none"></div>
+
+        <header class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+          <div>
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Public Group Races</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Watch other public groups racing side-by-side</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">2 Public Groups</span>
+        </header>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <!-- Public Group 1 -->
+          <article class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Builders Trio</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 / 3 · Avg $37.3k</p>
+              </div>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$112,000</span>
+            </div>
+            <div class="h-28 pt-gutter-sm grid grid-cols-3 gap-gutter-md items-end border-b border-outline-variant/80">
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <svg viewBox="0 0 80 90" class="w-12 h-20 block" aria-hidden="true">
+                  <line x1="40" y1="2" x2="40" y2="14" stroke="#2B2620" stroke-width="1.5"></line>
+                  <polygon points="34,14 46,14 52,44 28,44" fill="#FBEEC2" stroke="#2B2620" stroke-width="1.2"></polygon>
+                  <path d="M26,44 L54,44 L66,88 L48,88 C46,72 34,72 32,88 L14,88 Z" fill="#ACCEC0" stroke="#2B2620" stroke-width="1.2"></path>
+                </svg>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums pb-1">$46k</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <svg viewBox="0 0 80 90" class="w-12 h-16 block" aria-hidden="true">
+                  <line x1="40" y1="4" x2="40" y2="14" stroke="#2B2620" stroke-width="1.4"></line>
+                  <polygon points="40,14 28,32 52,32" fill="#C1B398" stroke="#2B2620" stroke-width="1.2"></polygon>
+                  <rect x="26" y="32" width="28" height="56" fill="#FBEEC2" stroke="#2B2620" stroke-width="1.2"></rect>
+                  <circle cx="40" cy="44" r="6" fill="#FFFFFF" stroke="#2B2620" stroke-width="1.1"></circle>
+                </svg>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums pb-1">$38k</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <svg viewBox="0 0 80 90" class="w-12 h-12 block" aria-hidden="true">
+                  <line x1="40" y1="6" x2="40" y2="20" stroke="#2B2620" stroke-width="1.4"></line>
+                  <path d="M18,34 Q40,24 62,34 L54,40 L26,40 Z" fill="#C1B398" stroke="#2B2620" stroke-width="1.2"></path>
+                  <rect x="28" y="40" width="24" height="20" fill="#FBEEC2" stroke="#2B2620" stroke-width="1.2"></rect>
+                  <path d="M14,62 Q40,52 66,62 L58,68 L22,68 Z" fill="#C1B398" stroke="#2B2620" stroke-width="1.2"></path>
+                  <rect x="24" y="68" width="32" height="20" fill="#FBEEC2" stroke="#2B2620" stroke-width="1.2"></rect>
+                </svg>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums pb-1">$28k</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Public Group 2 -->
+          <article class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Indie Founders</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 / 3 · Avg $32.0k</p>
+              </div>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$64,000</span>
+            </div>
+            <div class="h-28 pt-gutter-sm grid grid-cols-2 gap-gutter-md items-end border-b border-outline-variant/80">
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <svg viewBox="0 0 80 90" class="w-12 h-18 block" aria-hidden="true">
+                  <line x1="40" y1="2" x2="40" y2="14" stroke="#2B2620" stroke-width="1.5"></line>
+                  <polygon points="34,14 46,14 52,44 28,44" fill="#FBEEC2" stroke="#2B2620" stroke-width="1.2"></polygon>
+                  <path d="M26,44 L54,44 L66,88 L48,88 C46,72 34,72 32,88 L14,88 Z" fill="#ACCEC0" stroke="#2B2620" stroke-width="1.2"></path>
+                </svg>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums pb-1">$39k</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <svg viewBox="0 0 80 90" class="w-12 h-12 block" aria-hidden="true">
+                  <line x1="40" y1="4" x2="40" y2="14" stroke="#2B2620" stroke-width="1.4"></line>
+                  <polygon points="40,14 28,32 52,32" fill="#C1B398" stroke="#2B2620" stroke-width="1.2"></polygon>
+                  <rect x="26" y="32" width="28" height="56" fill="#FBEEC2" stroke="#2B2620" stroke-width="1.2"></rect>
+                  <circle cx="40" cy="44" r="6" fill="#FFFFFF" stroke="#2B2620" stroke-width="1.1"></circle>
+                </svg>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums pb-1">$25k</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var isPublicRace = true;
+    function toggleRaceVisibility() {
+      isPublicRace = !isPublicRace;
+      var btn = document.getElementById('race-visibility-btn');
+      var desc = document.getElementById('race-visibility-desc');
+      if (isPublicRace) {
+        btn.className = 'px-gutter-md py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm cursor-pointer transition-colors duration-state-change';
+        btn.innerHTML = '<span data-design-text-token="label-sm">Public race: ON</span>';
+        desc.textContent = 'Public — other groups can see your tower race';
+      } else {
+        btn.className = 'px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm cursor-pointer transition-colors duration-state-change';
+        btn.innerHTML = '<span data-design-text-token="label-sm">Public race: OFF</span>';
+        desc.textContent = 'Private — hidden from Public Group Races on the Board';
+      }
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      var fb = document.getElementById('profile-feedback');
+      if (fb) {
+        fb.hidden = false;
+        setTimeout(function () { fb.hidden = true; }, 2200);
+      }
+    }
+
+    function copyInviteCode(btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('TRIO-2027-ELN9').catch(function () {});
+      }
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.textContent = 'check';
+        setTimeout(function () { icon.textContent = 'content_copy'; }, 1500);
+      }
+    }
+
+    function confirmLeaveGroup() {
+      var status = document.getElementById('leave-status');
+      status.textContent = 'Left Trio Ledger 2027 — you are currently in Solo mode until you join another group.';
+      status.className = 'font-body text-body-sm text-warning';
+    }
+
+    function switchGroup(e) {
+      e.preventDefault();
+      var code = document.getElementById('switch-invite-code').value.trim();
+      var feedback = document.getElementById('switch-feedback');
+      if (!code) {
+        feedback.textContent = 'Enter an invite code to join another group.';
+        feedback.className = 'font-body text-body-sm text-error';
+        feedback.hidden = false;
+        return;
+      }
+      feedback.textContent = 'Joined group via ' + code + ' (previous group membership ended).';
+      feedback.className = 'font-body text-body-sm text-success';
+      feedback.hidden = false;
+    }
+  </script>
+
+
+</body></html>
