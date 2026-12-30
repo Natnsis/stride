@@ -8,8 +8,6 @@ import (
 	"encoding/hex"
 	"errors"
 	"net/http"
-	"net/mail"
-	"strings"
 	"time"
 )
 
@@ -23,22 +21,6 @@ type identity struct {
 	Name     string
 	// Phone is nil when it was not asked for this time.
 	Phone *string
-}
-
-func (s *server) devSignIn(w http.ResponseWriter, r *http.Request) error {
-	var body struct{ Email, Name string }
-	if err := readJSON(w, r, &body); err != nil {
-		return err
-	}
-	name, err := cleanText("Name", body.Name, 60)
-	if err != nil {
-		return err
-	}
-	address, err := mail.ParseAddress(body.Email)
-	if err != nil {
-		return fail(http.StatusBadRequest, "That email is not valid.")
-	}
-	return s.startSession(w, r, identity{"dev:" + strings.ToLower(address.Address), name, nil})
 }
 
 // hashToken is what gets stored, so a leaked database cannot be used to sign in.

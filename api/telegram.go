@@ -240,9 +240,6 @@ func firstRunes(text string, max int) []rune {
 
 // telegramStart begins a sign-in. The browser keeps `attempt`, and the link takes the person to the bot.
 func (s *server) telegramStart(w http.ResponseWriter, r *http.Request) error {
-	if s.bot == nil {
-		return fail(http.StatusNotFound, "Telegram sign-in is not set up.")
-	}
 	name := s.bot.name.Load()
 	if name == nil {
 		return fail(http.StatusServiceUnavailable, "Telegram cannot be reached right now. Try again soon.")

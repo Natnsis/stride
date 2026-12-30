@@ -44,15 +44,11 @@ func env(key, fallback string) string {
 func run() error {
 	loadEnv()
 	origin := env("APP_ORIGIN", "http://localhost:5173")
-	s := &server{devLogin: os.Getenv("DEV_LOGIN") == "1", secure: strings.HasPrefix(origin, "https:")}
-	if s.devLogin && s.secure {
-		return errors.New("DEV_LOGIN lets anyone sign in as anyone. Turn it off outside local development")
+	token := os.Getenv("TELEGRAM_BOT_TOKEN")
+	if token == "" {
+		return errors.New("TELEGRAM_BOT_TOKEN is missing. Get one from @BotFather")
 	}
-	if token := os.Getenv("TELEGRAM_BOT_TOKEN"); token != "" {
-		s.bot = newBot("https://api.telegram.org", token)
-	} else if !s.devLogin {
-		log.Print("Nobody can sign in yet: set TELEGRAM_BOT_TOKEN, or DEV_LOGIN=1 for local development.")
-	}
+	s := &server{bot: newBot("https://api.telegram.org", token), secure: strings.HasPrefix(origin, "https:")}
 
 	vault, err := newVault(os.Getenv("ENCRYPTION_KEY"))
 	if err != nil {
@@ -67,9 +63,6 @@ func run() error {
 		return err
 	}
 	s.db, s.vault = db, vault
-	if len(os.Args) > 1 && os.Args[1] == "seed" {
-		return s.seed(context.Background())
-	}
 	routes, err := s.routes(origin)
 	if err != nil {
 		return err
@@ -80,9 +73,7 @@ func run() error {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	if s.bot != nil {
-		go s.runBot(ctx)
-	}
+	go s.runBot(ctx)
 	stopped := make(chan error, 1)
 	go func() { stopped <- web.ListenAndServe() }()
 	log.Printf("Stride API on http://%s/api", address)

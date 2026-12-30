@@ -4,3 +4,4 @@ dist
 *.log
 api/data
 !.env.example
+.wrangler

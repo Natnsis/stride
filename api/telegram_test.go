@@ -17,7 +17,7 @@ type telegram struct {
 }
 
 func newTelegram(t *testing.T) telegram {
-	a := newApp(t, false)
+	a := newApp(t)
 	sent := &[]string{}
 	fake := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasSuffix(r.URL.Path, "/fail") {

@@ -84,7 +84,7 @@ function Profile() {
         <div className="flex items-center justify-between gap-gutter-sm py-gutter-xs">
           <div className="min-w-0">
             <p className="font-label text-label-md">Telegram</p>
-            <p className="font-mono text-mono-sm text-on-surface-variant truncate">{me.phone ?? 'Test account'}</p>
+            <p className="font-mono text-mono-sm text-on-surface-variant truncate">{me.phone}</p>
           </div>
           <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm shrink-0">
             <Icon name="check-circle" className="text-body-md" />

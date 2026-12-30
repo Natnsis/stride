@@ -24,7 +24,7 @@ function savedAttempt(): Attempt | null {
   }
 }
 
-function TelegramSignIn() {
+export default function TelegramSignIn() {
   const { refresh } = useSession();
   const [current, setCurrent] = useState(savedAttempt);
   const [round, setRound] = useState(0);
@@ -138,44 +138,5 @@ function TelegramSignIn() {
         <a href={current.link} target="_blank" rel="noopener" className="btn-secondary">Open Telegram</a>
       </div>
     </form>
-  );
-}
-
-export default function SignInOptions() {
-  const { refresh } = useSession();
-  const [options, setOptions] = useState<{ telegram: boolean; devLogin: boolean }>();
-  const [error, setError] = useState('');
-  const [email, setEmail] = useState('');
-
-  useEffect(() => {
-    api<NonNullable<typeof options>>('GET', '/auth/options').then(setOptions, (problem: Error) => setError(problem.message));
-  }, []);
-
-  async function devSignIn(e: FormEvent) {
-    e.preventDefault();
-    setError('');
-    try {
-      await api('POST', '/auth/dev', { email, name: email.split('@')[0] });
-      await refresh();
-    } catch (problem) {
-      setError((problem as Error).message);
-    }
-  }
-
-  return (
-    <div className="w-full flex flex-col items-center gap-gutter-lg">
-      {options?.telegram && <TelegramSignIn />}
-      {options?.devLogin && (
-        <form onSubmit={devSignIn} className="w-full flex flex-col gap-gutter-sm text-left pt-gutter-md border-t border-outline-variant">
-          <label className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-md">Email (local testing only)</span>
-            <input className="field" type="email" required autoComplete="email" placeholder="maya@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-          </label>
-          <button type="submit" className="btn-secondary py-gutter-sm">Sign in</button>
-        </form>
-      )}
-      {options && !options.telegram && !options.devLogin && <p className="font-body text-body-sm">Sign-in is not set up yet.</p>}
-      {error && <p role="alert" className="font-body text-body-sm font-semibold">{error}</p>}
-    </div>
   );
 }

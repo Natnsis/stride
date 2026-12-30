@@ -15,3 +15,8 @@ The API must be running. `/api` is passed on to `http://127.0.0.1:8787` in devel
 
 It can be installed as an app. Browsers only allow that over HTTPS or on `localhost`, and the dev server has no offline support.
 Offline, the app opens but cannot load data.
+
+## Deploying
+
+`npm run deploy` builds the app and puts it on Cloudflare. `worker/index.ts` passes `/api` on to the API server, whose address is
+the secret `API_ORIGIN` (`npx wrangler secret put API_ORIGIN`).

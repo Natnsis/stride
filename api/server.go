@@ -15,9 +15,7 @@ import (
 type server struct {
 	db    *sql.DB
 	vault *vault
-	// bot is nil when Telegram sign-in is not set up.
-	bot      *bot
-	devLogin bool
+	bot   *bot
 	// secure marks cookies as HTTPS only.
 	secure bool
 }
@@ -120,15 +118,8 @@ func (s *server) routes(origin string) (http.Handler, error) {
 	open("GET /api/health", func(w http.ResponseWriter, r *http.Request) error {
 		return writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 	})
-	// Tells the sign-in page which ways of signing in are on.
-	open("GET /api/auth/options", func(w http.ResponseWriter, r *http.Request) error {
-		return writeJSON(w, http.StatusOK, map[string]any{"telegram": s.bot != nil, "devLogin": s.devLogin})
-	})
 	open("POST /api/auth/telegram/start", s.telegramStart)
 	open("POST /api/auth/telegram/verify", s.telegramVerify)
-	if s.devLogin {
-		open("POST /api/auth/dev", s.devSignIn)
-	}
 	open("POST /api/auth/sign-out", s.signOut)
 
 	member("GET /api/me", s.getMe)

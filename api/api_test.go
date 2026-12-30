@@ -33,7 +33,7 @@ func testVault(t *testing.T, fill byte) *vault {
 	return v
 }
 
-func newApp(t *testing.T, devLogin bool) app {
+func newApp(t *testing.T) app {
 	file := filepath.Join(t.TempDir(), "test.db")
 	db, err := openDB(file)
 	if err != nil {
@@ -44,7 +44,7 @@ func newApp(t *testing.T, devLogin bool) app {
 	if err := vault.checkKey(db); err != nil {
 		t.Fatal(err)
 	}
-	s := &server{db: db, vault: vault, devLogin: devLogin}
+	s := &server{db: db, vault: vault}
 	handler, err := s.routes(origin)
 	if err != nil {
 		t.Fatal(err)
@@ -83,9 +83,9 @@ type client struct {
 
 func (a app) person(name string) client {
 	a.Helper()
-	w := a.send("", "POST", "/auth/dev", object{"email": name + "@example.com", "name": name})
-	if w.Code != 204 {
-		a.Fatalf("sign in: %d %s", w.Code, w.Body)
+	w := httptest.NewRecorder()
+	if err := a.server.startSession(w, httptest.NewRequest("POST", "/", nil), identity{"test:" + name, name, nil}); err != nil {
+		a.Fatal(err)
 	}
 	c := client{app: a, cookie: strings.Split(w.Header().Get("Set-Cookie"), ";")[0]}
 	c.id = c.want(200, "GET", "/me", nil).(object)["id"].(string)
@@ -143,30 +143,23 @@ func (a app) group(isPublic bool) (admin client, id, code string) {
 }
 
 func TestSessions(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	a.equal(a.send("", "GET", "/me", nil).Code, 401)
-	who := object{"email": "g@example.com", "name": "Gia"}
-	a.equal(a.send("", "POST", "/auth/dev", who, "Origin", "https://evil.example").Code, 403)
-	a.equal(a.send("", "POST", "/auth/dev", who, "Sec-Fetch-Site", "cross-site").Code, 403)
-	w := a.send("", "POST", "/auth/dev", who, "Origin", origin)
-	a.equal(w.Code, 204)
-	set := w.Header().Get("Set-Cookie")
-	if !strings.Contains(set, "HttpOnly") || !strings.Contains(set, "SameSite=Lax") {
-		t.Fatal(set)
+	c := a.person("gia")
+	change := object{"color": "blue"}
+	a.equal(a.send(c.cookie, "PATCH", "/me", change, "Origin", "https://evil.example").Code, 403)
+	a.equal(a.send(c.cookie, "PATCH", "/me", change, "Sec-Fetch-Site", "cross-site").Code, 403)
+	a.equal(a.send(c.cookie, "PATCH", "/me", change, "Origin", origin).Code, 200)
+	cookie := a.server.cookie("x", 1).String()
+	if !strings.Contains(cookie, "HttpOnly") || !strings.Contains(cookie, "SameSite=Lax") {
+		t.Fatal(cookie)
 	}
-	c := client{app: a, cookie: strings.Split(set, ";")[0]}
-	c.want(200, "GET", "/me", nil)
 	c.want(204, "POST", "/auth/sign-out", nil)
 	c.want(401, "GET", "/me", nil)
 }
 
-func TestDevSignInIsOffByDefault(t *testing.T) {
-	a := newApp(t, false)
-	a.equal(a.send("", "POST", "/auth/dev", object{"email": "a@example.com", "name": "A"}).Code, 404)
-}
-
 func TestProfileAndPhoto(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	me, _, code := a.group(false)
 	other, stranger := a.person("other"), a.person("stranger")
 	other.want(200, "POST", "/group/join", object{"code": code})
@@ -189,7 +182,7 @@ func TestProfileAndPhoto(t *testing.T) {
 }
 
 func TestEntries(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	me, other := a.person("me"), a.person("other")
 	a.equal(size(me.want(200, "GET", "/entries", nil)), 0)
 	for _, day := range []int{5, 12, 1} {
@@ -213,7 +206,7 @@ func TestEntries(t *testing.T) {
 }
 
 func TestGroups(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	admin, _, code := a.group(false)
 	b, c, d := a.person("b"), a.person("c"), a.person("d")
 	b.want(404, "POST", "/group/join", object{"code": "RACE-NOPE"})
@@ -245,7 +238,7 @@ func TestGroups(t *testing.T) {
 }
 
 func TestLastPlacesAreNotOversold(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	admin, _, code := a.group(false)
 	var people []client
 	for i := range 8 {
@@ -266,7 +259,7 @@ func TestLastPlacesAreNotOversold(t *testing.T) {
 }
 
 func TestPublicGroups(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	admin, id, code := a.group(false)
 	b := a.person("b")
 	request := "/public-groups/" + id + "/request"
@@ -300,7 +293,7 @@ func TestPublicGroups(t *testing.T) {
 }
 
 func TestProofs(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	admin, _, code := a.group(true)
 	mate, outsider := a.person("mate"), a.person("outsider")
 	mate.want(200, "POST", "/group/join", object{"code": code})
@@ -336,7 +329,7 @@ func TestProofs(t *testing.T) {
 }
 
 func TestFriends(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	admin, _, _ := a.group(true)
 	b := a.person("b")
 	admin.want(404, "POST", "/friends/"+b.id, nil) // b has no group, so nobody can see them.
@@ -357,7 +350,7 @@ func TestFriends(t *testing.T) {
 }
 
 func TestPublicGroupsShowOnlyTotals(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	admin, _, _ := a.group(true)
 	day := func(ago int) string { return time.Now().AddDate(0, 0, -ago).Format(time.DateOnly) }
 	admin.want(201, "POST", "/entries", income(object{"date": day(0), "amount": 100.5}))
@@ -369,7 +362,7 @@ func TestPublicGroupsShowOnlyTotals(t *testing.T) {
 }
 
 func TestDatabaseIsUnreadable(t *testing.T) {
-	a := newApp(t, true)
+	a := newApp(t)
 	admin := a.person("Secretname")
 	made := admin.want(201, "POST", "/group", object{"name": "Secretgroup", "isPublic": true})
 	entry := at(admin.want(201, "POST", "/entries", income(object{"name": "Secretincome", "reason": "Secretreason", "date": "2031-05-06", "amount": 7654321.12})), "id").(string)
@@ -405,19 +398,4 @@ func TestDatabaseIsUnreadable(t *testing.T) {
 		t.Fatal(err)
 	}
 	admin.want(500, "GET", "/entries", nil)
-}
-
-func TestSeed(t *testing.T) {
-	a := newApp(t, true)
-	if err := a.server.seed(t.Context()); err != nil {
-		t.Fatal(err)
-	}
-	if err := a.server.seed(t.Context()); err == nil {
-		t.Fatal("seeding twice must fail")
-	}
-	maya := a.person("maya")
-	a.equal(size(at(maya.want(200, "GET", "/group", nil), "members")), 3)
-	a.equal(at(maya.want(200, "GET", "/group", nil), "isPublic"), false)
-	a.equal(size(maya.want(200, "GET", "/public-groups", nil)), 4)
-	a.equal(at(maya.want(200, "GET", "/notifications", nil), "waiting"), 1)
 }

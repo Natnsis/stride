@@ -1,0 +1,26 @@
+[Unit]
+Description=Stride API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=stride-api
+Group=stride-api
+EnvironmentFile=/etc/stride-api.env
+# The binary reads .env from its working directory, so run it where there is none.
+WorkingDirectory=/
+StateDirectory=stride-api
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/stride-api/server
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

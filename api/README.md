@@ -3,8 +3,7 @@
 Go with SQLite. Data, including proof files and photos, is in `data/stride.db`.
 
 ```sh
-cp .env.example .env   # then set ENCRYPTION_KEY: openssl rand -base64 32
-go run . seed          # optional: sample people, sign in as maya@example.com
+cp .env.example .env   # then fill in the bot token and the key
 go run .           # http://127.0.0.1:8787/api
 go test ./...
 ```
@@ -13,10 +12,8 @@ Signing in sets a session cookie. Errors come back as `{ "error": "message" }`.
 
 | Request | Does |
 | --- | --- |
-| `GET /auth/options` | Which ways of signing in are on |
 | `POST /auth/telegram/start` | Begin a sign-in: gives the link to the bot, and an `attempt` for the browser to keep |
 | `POST /auth/telegram/verify` `{attempt, code}` | Finish it with the code the bot sent |
-| `POST /auth/dev` `{email, name}` | Local sign-in, only with `DEV_LOGIN=1` |
 | `POST /auth/sign-out` | Sign out |
 | `GET`, `PATCH /me` | Your name, color and tower |
 | `PUT`, `DELETE /me/avatar` | Change your photo (the body is the image, up to 1 MB), or remove it |
@@ -59,3 +56,11 @@ reach the database. The key is `ENCRYPTION_KEY`, which is never stored in it, so
 - Whoever has both the server's key and the database can read the data. This is not end-to-end encryption.
 - Not encrypted: ids, who is in which group, who is friends with whom, which entries are private, tower and color, file sizes, and times.
 - Losing the key loses all data. The server refuses to start with the wrong one.
+
+## Deploying
+
+`deploy/deploy.sh root@server` tests, builds and installs a new version, and goes back to the previous one if it does not start.
+
+First time on a server: create a `stride-api` system user and `/opt/stride-api`, put the settings from `.env.example` in
+`/etc/stride-api.env` (readable by root only, `APP_ORIGIN` set to the public address, `DATABASE=/var/lib/stride-api/stride.db`),
+install `deploy/stride-api.service` and `deploy/nginx.conf`, then run `certbot --nginx`.

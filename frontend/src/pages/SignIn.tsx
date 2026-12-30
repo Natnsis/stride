@@ -1,6 +1,6 @@
 import Icon from '../components/Icon';
 import Logo from '../components/Logo';
-import SignInOptions from '../components/SignInOptions';
+import TelegramSignIn from '../components/TelegramSignIn';
 
 export default function SignIn() {
   return (
@@ -25,7 +25,7 @@ export default function SignIn() {
               <h1 className="font-display text-headline-md">Sign in to Trio Ledger</h1>
               <p className="font-body text-body-md text-on-surface-variant">Track your 2027 income towers side-by-side with your group.</p>
             </div>
-            <SignInOptions />
+            <TelegramSignIn />
             <p className="font-mono text-mono-sm text-on-surface-variant">One group at a time · Max 3 participants</p>
           </section>
         </main>
